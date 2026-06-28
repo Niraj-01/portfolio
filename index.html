@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Niraj Vaidya · Software Engineer</title>
+<meta name="description" content="Niraj Ashwin Vaidya. Software engineer who builds production AI products with Next.js, TypeScript and Python." />
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f5f5f7;
+    --ink: #1d1d1f;
+    --ink-soft: #6e6e73;
+    --line: #d2d2d7;
+    --accent: #0071e3;
+    --radius: 18px;
+    --maxw: 980px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 max(22px, 5vw);
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid transparent;
+    z-index: 100;
+    transition: border-color .3s ease;
+  }
+  nav.scrolled { border-bottom: 1px solid var(--line); }
+  nav .brand { font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+  nav .links { display: flex; gap: 28px; }
+  nav .links a {
+    font-size: 13px; color: var(--ink-soft);
+    transition: color .2s ease;
+  }
+  nav .links a:hover { color: var(--ink); }
+  @media (max-width: 640px) { nav .links { gap: 18px; } nav .links a:nth-child(2) { display: none; } }
+
+  /* ---------- Layout ---------- */
+  section { padding: 0 max(22px, 5vw); }
+  .wrap { max-width: var(--maxw); margin: 0 auto; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 52px;
+  }
+  .hero .eyebrow {
+    font-size: 15px; color: var(--accent);
+    font-weight: 600; letter-spacing: .01em; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 8vw, 88px);
+    line-height: 1.04;
+    letter-spacing: -.03em;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .hero h1 .muted { color: var(--ink-soft); }
+  .hero p.lede {
+    font-size: clamp(19px, 2.4vw, 26px);
+    color: var(--ink-soft);
+    max-width: 640px;
+    letter-spacing: -.01em;
+    margin-bottom: 36px;
+  }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 500;
+    padding: 12px 24px; border-radius: 980px;
+    transition: transform .2s ease, background .2s ease, opacity .2s ease;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { transform: scale(1.03); opacity: .92; }
+  .btn-ghost { background: var(--bg-soft); color: var(--ink); }
+  .btn-ghost:hover { background: #ececef; }
+
+  /* ---------- Section heads ---------- */
+  .sec-head { margin: 0 auto 48px; max-width: var(--maxw); }
+  .sec-label {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--accent); margin-bottom: 12px;
+  }
+  .sec-head h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: -.025em; font-weight: 600; line-height: 1.08;
+  }
+  .block { padding-top: 110px; padding-bottom: 110px; }
+  .block.soft { background: var(--bg-soft); }
+
+  /* ---------- Projects ---------- */
+  .projects { display: grid; gap: 22px; max-width: var(--maxw); margin: 0 auto; }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px;
+    transition: transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease, border-color .35s ease;
+  }
+  .block.soft .card { background: #fff; border-color: transparent; }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 50px rgba(0,0,0,0.09);
+    border-color: var(--line);
+  }
+  .card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .card h3 { font-size: 24px; letter-spacing: -.02em; font-weight: 600; }
+  .card .stack { font-size: 13px; color: var(--accent); font-weight: 500; margin: 6px 0 16px; }
+  .card p { color: var(--ink-soft); font-size: 16px; max-width: 70ch; }
+  .card .links { display: flex; gap: 18px; margin-top: 20px; }
+  .card .links a {
+    font-size: 14px; font-weight: 500; color: var(--accent);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .card .links a:hover { text-decoration: underline; }
+  .metrics { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 22px; }
+  .metric .n { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+  .metric .l { font-size: 12px; color: var(--ink-soft); }
+
+  /* ---------- Experience ---------- */
+  .timeline { max-width: var(--maxw); margin: 0 auto; }
+  .role {
+    display: grid; grid-template-columns: 200px 1fr; gap: 30px;
+    padding: 34px 0; border-top: 1px solid var(--line);
+  }
+  .role:last-child { border-bottom: 1px solid var(--line); }
+  .role .when { font-size: 14px; color: var(--ink-soft); }
+  .role h3 { font-size: 21px; letter-spacing: -.02em; font-weight: 600; }
+  .role .co { font-size: 15px; color: var(--accent); font-weight: 500; margin: 4px 0 14px; }
+  .role ul { list-style: none; display: grid; gap: 10px; }
+  .role li { position: relative; padding-left: 20px; color: var(--ink-soft); font-size: 16px; }
+  .role li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+  @media (max-width: 720px) { .role { grid-template-columns: 1fr; gap: 12px; } }
+
+  /* ---------- Skills ---------- */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; max-width: var(--maxw); margin: 0 auto; }
+  .skill-group h4 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip {
+    font-size: 14px; padding: 7px 15px; border-radius: 980px;
+    background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+    transition: transform .2s ease, background .2s ease;
+  }
+  .block.soft .chip { background: #fff; border-color: transparent; }
+  .chip:hover { transform: translateY(-2px); background: var(--bg-soft); }
+
+  /* ---------- Contact ---------- */
+  .contact { text-align: center; max-width: 720px; margin: 0 auto; }
+  .contact h2 { font-size: clamp(34px, 6vw, 64px); letter-spacing: -.03em; font-weight: 600; line-height: 1.06; margin-bottom: 20px; }
+  .contact p { font-size: 20px; color: var(--ink-soft); margin-bottom: 34px; }
+  .contact .cta-row { justify-content: center; }
+
+  footer {
+    padding: 40px max(22px,5vw);
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 14px;
+    font-size: 13px; color: var(--ink-soft);
+  }
+  footer .links { display: flex; gap: 22px; }
+  footer a:hover { color: var(--ink); }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="brand" href="#top">Niraj Vaidya</a>
+  <div class="links">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow reveal">Software Engineer · Mumbai</div>
+    <h1 class="reveal">Building production AI<br><span class="muted">that ships and serves real users.</span></h1>
+    <p class="lede reveal">I take products from idea to production. Gemini-powered vision pipelines, live platforms running daily operations for real businesses, shipped and used today.</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-primary" href="#work">View work</a>
+      <a class="btn btn-ghost" href="mailto:nirajvaidya0.0@gmail.com">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="sec-head reveal">
+    <div class="sec-label">Selected Work</div>
+    <h2>Products I’ve built and shipped.</h2>
+  </div>
+  <div class="projects">
+
+    <article class="card reveal">
+      <div class="top">
+        <h3>GymCentre</h3>
+        <span class="when" style="font-size:13px;color:var(--ink-soft)">Production AI Platform</span>
+      </div>
+      <div class="stack">Next.js · TypeScript · Supabase · Gemini AI</div>
+      <p>A full-stack gym management platform running live operations for Matoshree Fitness. Tenant-isolated admin dashboard backed by Postgres Row-Level Security, a Gemini Vision OCR module that digitizes handwritten registers, and one-tap WhatsApp renewal reminders.</p>
+      <div class="metrics">
+        <div class="metric"><div class="n">75+</div><div class="l">active members</div></div>
+        <div class="metric"><div class="n">94%</div><div class="l">OCR field accuracy</div></div>
+        <div class="metric"><div class="n">~10h</div><div class="l">saved / week</div></div>
+      </div>
+      <div class="links">
+        <a href="https://gym-centre-nu.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+        <a href="https://github.com/Niraj-01/gym-center" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="top">
+        <h3>Calories Tracker</h3>
+        <span class="when" style="font-size:13px;color:var(--ink-soft)">AI Nutrition App</span>
+      </div>
+      <div class="stack">Next.js · React · Gemini Vision · Firebase · Recharts</div>
+      <p>A live, mobile-first nutrition tracker where users log meals via AI photo scan, barcode, or search, recognizing food and estimating calories and macros at ~92% accuracy. Auto-personalizes BMR/TDEE goals and visualizes macro, water, and weight trends with daily streaks.</p>
+      <div class="metrics">
+        <div class="metric"><div class="n">~92%</div><div class="l">macro accuracy</div></div>
+        <div class="metric"><div class="n">3-way</div><div class="l">photo · barcode · search</div></div>
+      </div>
+      <div class="links">
+        <a href="https://calories-88b0d.web.app/" target="_blank" rel="noopener">Live ↗</a>
+        <a href="https://github.com/Niraj-01/calories" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="top">
+        <h3>PaperBrain</h3>
+        <span class="when" style="font-size:13px;color:var(--ink-soft)">Document Intelligence</span>
+      </div>
+      <div class="stack">Python · TensorFlow · FastAPI · GCP · Next.js</div>
+      <p>An AI invoice processing system pairing Google Vision OCR with custom CNN classifiers. A multi-stage inference pipeline processes documents in under 1.5s, with LSTM/TCN models for downstream forecasting on extracted transactional data.</p>
+      <div class="metrics">
+        <div class="metric"><div class="n">96%</div><div class="l">extraction accuracy</div></div>
+        <div class="metric"><div class="n">&lt;1.5s</div><div class="l">per document</div></div>
+      </div>
+      <div class="links">
+        <a href="https://github.com/Niraj-01/PaperBrain" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="block soft" id="experience">
+  <div class="sec-head reveal">
+    <div class="sec-label">Experience</div>
+    <h2>Where I’ve worked.</h2>
+  </div>
+  <div class="timeline">
+    <div class="role reveal">
+      <div class="when">Jun 2025 · Jul 2025</div>
+      <div>
+        <h3>SDE Intern</h3>
+        <div class="co">TransBnk Solutions · Mumbai</div>
+        <ul>
+          <li>Developed 8+ modules of an internal Request Hub Portal in Next.js and Tailwind CSS, integrating 15+ REST APIs serving 100+ daily internal users.</li>
+          <li>Cut code review turnaround by 40% by configuring Husky pre-commit hooks with ESLint and Prettier across the 6-engineer team repository.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="role reveal">
+      <div class="when">Aug 2023 · May 2027</div>
+      <div>
+        <h3>B.Tech, Computer Science Engineering</h3>
+        <div class="co">Amity University · Mumbai</div>
+        <ul>
+          <li>Google Build with AI Bootcamp: built and demoed Generative AI applications on Google’s Gemini stack.</li>
+          <li>Google Solution Challenge: designed AI-driven solutions for the UN Sustainable Development Goals.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="sec-head reveal">
+    <div class="sec-label">Toolkit</div>
+    <h2>Technologies I work with.</h2>
+  </div>
+  <div class="skills">
+    <div class="skill-group reveal">
+      <h4>Languages</h4>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">SQL</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h4>Data &amp; ML</h4>
+      <div class="chips">
+        <span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">Scikit-Learn</span><span class="chip">Pandas</span><span class="chip">Gemini AI</span><span class="chip">Vision OCR</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h4>Cloud &amp; Backend</h4>
+      <div class="chips">
+        <span class="chip">GCP</span><span class="chip">Firebase</span><span class="chip">Supabase</span><span class="chip">FastAPI</span><span class="chip">Node.js</span><span class="chip">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h4>Web &amp; Tools</h4>
+      <div class="chips">
+        <span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">Git</span><span class="chip">CI/CD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block soft" id="contact">
+  <div class="contact reveal">
+    <h2>Hire someone who ships.</h2>
+    <p>I build AI products that real people use every day, and I move fast. If you want an engineer who turns ideas into live, working software, let’s talk.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:nirajvaidya0.0@gmail.com">nirajvaidya0.0@gmail.com</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/niraj-vaidya" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Niraj Ashwin Vaidya</span>
+  <div class="links">
+    <a href="https://github.com/Niraj-01" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/niraj-vaidya" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://leetcode.com/u/CIL2xvwG4T/" target="_blank" rel="noopener">LeetCode</a>
+  </div>
+</footer>
+
+<script>
+  // Nav border on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Scroll reveal with staggered delay per group
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (entry.target.dataset.delay || 0) + 'ms';
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Stagger siblings within the same container
+  document.querySelectorAll('.projects, .cta-row, .skills, .timeline').forEach((group) => {
+    group.querySelectorAll('.reveal').forEach((el, i) => el.dataset.delay = i * 90);
+  });
+</script>
+</body>
+</html>
